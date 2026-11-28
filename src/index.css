@@ -1,0 +1,134 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS Variables ─────────────────────────────────────────── */
+:root {
+  --color-burgundy: #800020;
+  --color-gold: #C9A84C;
+  --color-cream: #F5ECD7;
+  --color-cream-light: #FDF6E3;
+  --font-script: 'Great Vibes', cursive;
+  --font-serif: 'Playfair Display', Georgia, serif;
+  --font-sans: 'Lato', system-ui, sans-serif;
+}
+
+/* ── Base Reset ────────────────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #EFE3C8;
+  color: #3d1c1c;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* ── Scrollbar ─────────────────────────────────────────────── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--color-cream); }
+::-webkit-scrollbar-thumb { background: var(--color-burgundy); border-radius: 3px; }
+
+/* ── Gold shimmer utility ──────────────────────────────────── */
+.gold-shimmer {
+  background: linear-gradient(
+    90deg,
+    #b8860b 0%, #f6d365 25%, #C9A84C 50%, #f6d365 75%, #b8860b 100%
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+/* ── Petal keyframe ────────────────────────────────────────── */
+@keyframes petalFall {
+  0%   { transform: translateY(-5vh)  translateX(0px)  rotate(0deg);   opacity: 0.9; }
+  25%  { transform: translateY(25vh)  translateX(20px) rotate(90deg);  opacity: 0.8; }
+  50%  { transform: translateY(55vh)  translateX(-15px) rotate(200deg); opacity: 0.7; }
+  75%  { transform: translateY(80vh)  translateX(10px)  rotate(350deg); opacity: 0.5; }
+  100% { transform: translateY(110vh) translateX(-5px)  rotate(480deg); opacity: 0;   }
+}
+
+/* ── Envelope flap ─────────────────────────────────────────── */
+.envelope-flap {
+  transform-origin: top center;
+}
+
+/* ── Countdown tiles ───────────────────────────────────────── */
+.countdown-tile {
+  background: linear-gradient(145deg, #f6d365 0%, #C9A84C 50%, #a07830 100%);
+  border-radius: 14px;
+  box-shadow: 0 4px 20px rgba(201, 168, 76, 0.4), inset 0 1px 0 rgba(255,255,255,0.3);
+}
+
+/* ── Scratch canvas ────────────────────────────────────────── */
+.scratch-canvas {
+  cursor: crosshair;
+  touch-action: none;
+}
+
+/* ── Map iframe ────────────────────────────────────────────── */
+.map-iframe {
+  border: none;
+  border-radius: 12px;
+  width: 100%;
+  height: 220px;
+}
+
+/* ── FAB pulse ─────────────────────────────────────────────── */
+@keyframes fabPulse {
+  0%, 100% { box-shadow: 0 0 0 0   rgba(201,168,76,0.7); }
+  50%       { box-shadow: 0 0 0 14px rgba(201,168,76,0); }
+}
+.fab-pulse { animation: fabPulse 2s ease-in-out infinite; }
+
+/* ── Section divider ───────────────────────────────────────── */
+.ornament-divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--color-gold);
+}
+.ornament-divider::before,
+.ornament-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+}
+
+/* ── Temple silhouette background ──────────────────────────── */
+.temple-bg {
+  position: relative;
+  overflow: hidden;
+}
+.temple-bg::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 200'%3E%3Cpath fill='%23800020' opacity='0.06' d='M0 200 L0 140 L30 140 L30 80 L50 80 L50 50 L60 30 L70 50 L70 80 L90 80 L90 140 L120 140 L120 200 Z M200 200 L200 130 L220 130 L220 70 L240 70 L240 40 L255 10 L270 40 L270 70 L290 70 L290 130 L310 130 L310 200 Z M400 200 L400 120 L420 120 L420 60 L445 60 L445 25 L460 0 L475 25 L475 60 L500 60 L500 120 L520 120 L520 200 Z M600 200 L600 135 L620 135 L620 75 L635 75 L635 45 L645 20 L655 45 L655 75 L670 75 L670 135 L690 135 L690 200 Z M710 200 L710 150 L730 150 L730 100 L745 100 L745 70 L755 50 L765 70 L765 100 L780 100 L780 150 L800 150 L800 200 Z'/%3E%3C/svg%3E");
+  background-repeat: repeat-x;
+  background-position: bottom;
+  background-size: 800px 200px;
+  pointer-events: none;
+}
